@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security - PawnSight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a1628;
+            color: white;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .nav {
+            margin-bottom: 2rem;
+        }
+        
+        .nav a {
+            color: #d4a843;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav a:hover {
+            text-decoration: underline;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .subtitle {
+            color: #d4a843;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            color: #d4a843;
+        }
+        
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 1.5rem 0 0.75rem 0;
+            color: white;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: #e0e0e0;
+        }
+        
+        ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+            color: #e0e0e0;
+        }
+        
+        .contact-info {
+            background-color: #1a2a3a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            border: 1px solid #2a3a4a;
+        }
+        
+        .contact-info h3 {
+            color: #d4a843;
+            margin-top: 0;
+        }
+        
+        .updated-date {
+            color: #888;
+            font-size: 14px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        a {
+            color: #d4a843;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .highlight {
+            background-color: #1a2a3a;
+            padding: 1rem;
+            border-left: 4px solid #d4a843;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .security-feature {
+            background-color: #1a2a3a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border: 1px solid #2a3a4a;
+        }
+        
+        .security-feature h3 {
+            color: #d4a843;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .advantage {
+            background-color: #1a2a1a;
+            padding: 1rem;
+            border-left: 4px solid #4a843d;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .vulnerability-disclosure {
+            background-color: #2a1a1a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border: 1px solid #3a2a2a;
+        }
+        
+        .vulnerability-disclosure h3 {
+            color: #d4a843;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="https://pawnsight.com">← Back to PawnSight</a>
+        </nav>
+        
+        <header>
+            <h1>Security</h1>
+            <p class="subtitle">Local-first architecture for maximum data protection</p>
+        </header>
+        
+        <main>
+            <div class="highlight">
+                <p><strong>Security by Design:</strong> PawnSight is built local-first, meaning your sensitive customer data never leaves your shop unless you explicitly enable encrypted backups. This architecture is inherently more secure than cloud-only competitors who store everything on their servers.</p>
+            </div>
+            
+            <h2>Local-First Architecture</h2>
+            
+            <div class="advantage">
+                <p><strong>Your Data, Your Control:</strong> Unlike cloud-only pawn shop software, PawnSight runs entirely on your shop's computers. Customer information, transaction records, and sensitive business data stay on your premises where you control access.</p>
+            </div>
+            
+            <h3>How It Works</h3>
+            <ul>
+                <li>All data is stored in SQLite databases on your local machines</li>
+                <li>Software operates fully offline - no internet required for daily operations</li>
+                <li>You choose what data (if any) gets backed up to the cloud</li>
+                <li>Even then, backups are encrypted before transmission with keys only you control</li>
+            </ul>
+            
+            <h3>Security Advantages</h3>
+            <ul>
+                <li>No risk of large-scale data breaches affecting thousands of shops</li>
+                <li>Hackers can't access your data by compromising a cloud provider</li>
+                <li>You maintain physical control of your most sensitive information</li>
+                <li>Compliance is simpler when data doesn't cross jurisdictional boundaries</li>
+            </ul>
+            
+            <h2>Encryption and Data Protection</h2>
+            
+            <div class="security-feature">
+                <h3>AES-256-GCM Encryption</h3>
+                <p>When you enable cloud backups, your data is protected with military-grade encryption:</p>
+                <ul>
+                    <li>AES-256-GCM encryption applied before data leaves your computer</li>
+                    <li>Unique encryption keys generated locally and never transmitted</li>
+                    <li>We cannot decrypt your backups even if legally compelled</li>
+                    <li>Perfect forward secrecy - old data remains protected even if current keys are compromised</li>
+                </ul>
+            </div>
+            
+            <div class="security-feature">
+                <h3>Data at Rest</h3>
+                <p>Local data protection includes:</p>
+                <ul>
+                    <li>SQLite database files with built-in integrity checking</li>
+                    <li>File system encryption recommendations for your operating system</li>
+                    <li>Secure deletion of temporary files and cache</li>
+                    <li>Regular automated backups to prevent data loss</li>
+                </ul>
+            </div>
+            
+            <h2>Access Control and Authentication</h2>
+            
+            <div class="security-feature">
+                <h3>PIN-Based Authentication</h3>
+                <p>Multi-layered access control for your shop:</p>
+                <ul>
+                    <li>Individual PIN codes for each employee</li>
+                    <li>Role-based permissions (manager, employee, read-only)</li>
+                    <li>Automatic session timeouts to prevent unauthorized access</li>
+                    <li>Audit logs showing who accessed what and when</li>
+                </ul>
+            </div>
+            
+            <div class="security-feature">
+                <h3>Role-Based Access Control</h3>
+                <p>Granular permissions system:</p>
+                <ul>
+                    <li>Managers can access all functions including reports and settings</li>
+                    <li>Employees can process transactions but not change sensitive settings</li>
+                    <li>Read-only accounts for accountants or auditors</li>
+                    <li>Custom permission sets for special roles</li>
+                </ul>
+            </div>
+            
+            <h2>No Plain-Text Credentials</h2>
+            <p>PawnSight never stores passwords or sensitive authentication data in plain text:</p>
+            
+            <ul>
+                <li>PIN codes are hashed using bcrypt with salt</li>
+                <li>Session tokens are cryptographically secure and expire automatically</li>
+                <li>API keys (when available) use standard JWT tokens</li>
+                <li>Database connections use encrypted channels where supported</li>
+            </ul>
+            
+            <h2>Data Export and Portability</h2>
+            
+            <div class="security-feature">
+                <h3>Complete Data Control</h3>
+                <p>Your data security includes the right to leave:</p>
+                <ul>
+                    <li>Export all data in standard formats (CSV, JSON, PDF)</li>
+                    <li>Include all transaction history, customer records, and photos</li>
+                    <li>No vendor lock-in - take your data to any system</li>
+                    <li>Secure deletion from our systems when you cancel</li>
+                </ul>
+            </div>
+            
+            <h2>Payment Security</h2>
+            
+            <div class="security-feature">
+                <h3>Stripe PCI Compliance</h3>
+                <p>Payment processing security through industry leaders:</p>
+                <ul>
+                    <li>Stripe Connect handles all payment card data</li>
+                    <li>PCI DSS Level 1 certification from Stripe</li>
+                    <li>Tokenization prevents card data storage on your systems</li>
+                    <li>3D Secure and fraud detection included</li>
+                    <li>Direct settlement to your business bank account</li>
+                </ul>
+            </div>
+            
+            <h3>Payment Data Flow</h3>
+            <p>PawnSight never sees or stores your customers' payment information:</p>
+            <ul>
+                <li>Card data goes directly to Stripe's secure servers</li>
+                <li>We receive only transaction success/failure notifications</li>
+                <li>Refunds and disputes are handled through Stripe's systems</li>
+                <li>Your business receives funds directly from Stripe</li>
+            </ul>
+            
+            <h2>Infrastructure Security</h2>
+            
+            <div class="security-feature">
+                <h3>Website and API Security</h3>
+                <p>Our web presence is protected by:</p>
+                <ul>
+                    <li>Cloudflare DDoS protection and Web Application Firewall</li>
+                    <li>TLS 1.3 encryption for all web traffic</li>
+                    <li>Certificate transparency monitoring</li>
+                    <li>Regular security scans and vulnerability assessments</li>
+                </ul>
+            </div>
+            
+            <div class="security-feature">
+                <h3>Cloud Infrastructure</h3>
+                <p>For optional cloud backups and services:</p>
+                <ul>
+                    <li>SOC 2 Type II certified data centers</li>
+                    <li>Multi-region redundancy for availability</li>
+                    <li>Encrypted storage and transmission at all times</li>
+                    <li>Regular security audits and penetration testing</li>
+                </ul>
+            </div>
+            
+            <h2>Software Security</h2>
+            
+            <h3>Secure Development Practices</h3>
+            <ul>
+                <li>Regular security code reviews</li>
+                <li>Dependency scanning for known vulnerabilities</li>
+                <li>Static analysis security testing (SAST)</li>
+                <li>Regular updates with security patches</li>
+            </ul>
+            
+            <h3>Update Security</h3>
+            <ul>
+                <li>Cryptographically signed software updates</li>
+                <li>Automatic security patch installation</li>
+                <li>Version rollback capabilities if issues arise</li>
+                <li>Clear communication about security updates</li>
+            </ul>
+            
+            <div class="vulnerability-disclosure">
+                <h3>Responsible Security Disclosure</h3>
+                <p>If you discover a security vulnerability in PawnSight, we want to know about it so we can fix it quickly and responsibly.</p>
+                
+                <h4>How to Report</h4>
+                <ul>
+                    <li>Email: <a href="/cdn-cgi/l/email-protection#ed9e888e989f849994ad9d8c9a839e848a8599c38e8280"><span class="__cf_email__" data-cfemail="5625333523243f222f1626372138253f313e227835393b">[email&#160;protected]</span></a></li>
+                    <li>Include detailed steps to reproduce the issue</li>
+                    <li>Provide your contact information for follow-up</li>
+                    <li>Give us reasonable time to address the issue before public disclosure</li>
+                </ul>
+                
+                <h4>Our Commitment</h4>
+                <ul>
+                    <li>Acknowledge receipt within 24 hours</li>
+                    <li>Provide regular updates on our investigation</li>
+                    <li>Credit security researchers (if desired) when we fix issues</li>
+                    <li>Fix verified vulnerabilities as quickly as possible</li>
+                </ul>
+            </div>
+            
+            <h2>Why Local-First is More Secure</h2>
+            
+            <h3>Reduced Attack Surface</h3>
+            <p>Cloud-only competitors create massive targets for hackers:</p>
+            <ul>
+                <li>One successful breach can expose thousands of businesses</li>
+                <li>Centralized data storage creates high-value targets</li>
+                <li>Your data is only as secure as their weakest security measure</li>
+            </ul>
+            
+            <h3>PawnSight's Distributed Security Model</h3>
+            <p>Our approach distributes risk and puts you in control:</p>
+            <ul>
+                <li>Each shop's data is isolated and under their physical control</li>
+                <li>Breaching one installation doesn't affect others</li>
+                <li>You can implement additional security measures at your premises</li>
+                <li>No single point of failure for the entire user base</li>
+            </ul>
+            
+            <h2>Security Best Practices</h2>
+            
+            <p>To maximize your security with PawnSight, we recommend:</p>
+            
+            <h3>Physical Security</h3>
+            <ul>
+                <li>Secure your computers in locked areas when not in use</li>
+                <li>Use screen locks and automatic logouts</li>
+                <li>Control physical access to your shop's computers</li>
+                <li>Regular backups to secure, offline storage</li>
+            </ul>
+            
+            <h3>Network Security</h3>
+            <ul>
+                <li>Use secure Wi-Fi with WPA3 encryption</li>
+                <li>Keep your operating system and antivirus software updated</li>
+                <li>Consider a dedicated computer for PawnSight if processing sensitive data</li>
+                <li>Use a firewall to control network access</li>
+            </ul>
+            
+            <h3>Staff Security</h3>
+            <ul>
+                <li>Train employees on security best practices</li>
+                <li>Use unique PIN codes for each staff member</li>
+                <li>Remove access for former employees immediately</li>
+                <li>Regular security awareness training</li>
+            </ul>
+            
+            <div class="contact-info">
+                <h3>Security Questions?</h3>
+                <p>If you have questions about PawnSight's security features or need help securing your installation:</p>
+                <p><strong>General Questions:</strong> <a href="/cdn-cgi/l/email-protection#cfa2a6aca7aeaaa38fbfaeb8a1bca6a8a7bbe1aca0a2"><span class="__cf_email__" data-cfemail="6f02060c070e0a032f1f0e18011c0608071b410c0002">[email&#160;protected]</span></a><br>
+                <strong>Security Issues:</strong> <a href="/cdn-cgi/l/email-protection#0774626472756e737e4777667069746e606f732964686a"><span class="__cf_email__" data-cfemail="98ebfdfbedeaf1ece1d8e8f9eff6ebf1fff0ecb6fbf7f5">[email&#160;protected]</span></a><br>
+                <strong>Company:</strong> PawnSight LLC (pending)<br>
+                <strong>Location:</strong> California, USA</p>
+            </div>
+            
+            <p class="updated-date">Last updated: February 2026</p>
+        </main>
+    </div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

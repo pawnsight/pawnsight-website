@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download PawnSight</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a1628; color: #e2e8f0; min-height: 100vh; }
+  .container { max-width: 720px; margin: 0 auto; padding: 60px 24px; }
+  .logo { font-size: 28px; font-weight: 800; color: #d4a843; margin-bottom: 8px; }
+  .subtitle { color: #94a3b8; font-size: 15px; margin-bottom: 48px; }
+  .card { background: #131f35; border-radius: 12px; padding: 32px; margin-bottom: 24px; border: 1px solid #1e2d45; }
+  .card h2 { color: #d4a843; font-size: 20px; margin-bottom: 12px; }
+  .card p { color: #94a3b8; line-height: 1.7; font-size: 14px; margin-bottom: 16px; }
+  .download-btn { display: inline-block; background: #d4a843; color: #0a1628; padding: 16px 36px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px; transition: background 0.2s; }
+  .download-btn:hover { background: #c49a3a; }
+  .download-btn.disabled { background: #2d3748; color: #64748b; pointer-events: none; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .badge-live { background: rgba(72,187,120,0.15); color: #48bb78; }
+  .badge-soon { background: rgba(212,168,67,0.15); color: #d4a843; }
+  .platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .platform { background: #0d1929; border: 1px solid #1e2d45; border-radius: 8px; padding: 20px; text-align: center; }
+  .platform h3 { color: #e2e8f0; font-size: 16px; margin-bottom: 8px; }
+  .platform .size { color: #64748b; font-size: 12px; margin-bottom: 12px; }
+  .req { color: #64748b; font-size: 12px; margin-top: 8px; }
+  .steps { margin-top: 24px; }
+  .steps h3 { color: #e2e8f0; font-size: 16px; margin-bottom: 16px; }
+  .step { display: flex; gap: 14px; margin-bottom: 16px; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(212,168,67,0.15); color: #d4a843; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+  .step-text { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+  .step-text strong { color: #e2e8f0; }
+  .access-form { margin-top: 24px; }
+  .access-form input { width: 100%; padding: 14px 16px; border-radius: 8px; border: 1px solid #2d3748; background: #0d1929; color: #e2e8f0; font-size: 15px; margin-bottom: 12px; }
+  .access-form input::placeholder { color: #4a5568; }
+  .access-form button { width: 100%; padding: 14px; border-radius: 8px; border: none; background: #d4a843; color: #0a1628; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .access-form button:hover { background: #c49a3a; }
+  .footer { margin-top: 48px; text-align: center; color: #4a5568; font-size: 12px; }
+  .footer a { color: #d4a843; text-decoration: none; }
+  #download-area { display: none; }
+  #error-msg { color: #e53e3e; font-size: 13px; margin-top: 8px; display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">PawnSight</div>
+  <div class="subtitle">Download the app for your shop</div>
+
+  <div class="card" id="access-card">
+    <h2>Enter Your License Key</h2>
+    <p>Your license key was provided when you signed up. Enter it below to access your download.</p>
+    <div class="access-form">
+      <input type="text" id="license-key" placeholder="PS-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+      <button onclick="verifyKey()">Access Downloads</button>
+      <div id="error-msg"></div>
+    </div>
+  </div>
+
+  <div id="download-area">
+    <div class="card">
+      <h2>Download PawnSight <span id="shop-welcome" style="font-size:14px;color:#94a3b8;font-weight:400;"></span></h2>
+      <p>Your local-first pawn shop management system. Runs entirely on your machine -- no internet required for daily operations.</p>
+
+      <div class="platforms">
+        <div class="platform">
+          <h3>macOS</h3>
+          <span class="badge badge-live">Available</span>
+          <div class="size">~110 MB</div>
+          <a class="download-btn" id="mac-download" href="https://pub-434e2c827d4d4dd0a9e9b3587cf1e3f7.r2.dev/PawnSight-beta.dmg" onclick="trackDownload('mac')">Download .dmg</a>
+          <div class="req">Requires macOS 12+ (Apple Silicon or Intel)</div>
+        </div>
+        <div class="platform">
+          <h3>Windows</h3>
+          <span class="badge badge-soon">Coming Soon</span>
+          <div class="size">~120 MB</div>
+          <a class="download-btn disabled">Download .exe</a>
+          <div class="req">Requires Windows 10+</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="steps">
+        <h3>Getting Started</h3>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Install:</strong> Open the .dmg file and drag PawnSight to your Applications folder. On first launch, right-click the app and select "Open" to bypass Gatekeeper.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Setup:</strong> Create your owner account with a username and PIN. Enter your shop name, address, and state (compliance rules auto-configure).</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Configure:</strong> Go to Settings to set your loan terms, interest rates, categories, and connect payment processing.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Go live:</strong> Start creating customers and processing pawns. Your data stays on your machine -- backed up automatically on day close.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Need Help?</h2>
+      <p>Contact us at <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cda0a4aea5aca8a18dbdacbaa3bea4aaa5b9e3aea2a0">[email&#160;protected]</a></strong> or call during business hours. We'll get you set up.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="/">pawnsight.com</a> -- PawnSight LLC, Berkeley, CA
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function verifyKey() {
+  var key = document.getElementById('license-key').value.trim();
+  var err = document.getElementById('error-msg');
+  if (!key) { err.textContent = 'Please enter your license key.'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+
+  // Verify against license API
+  fetch('https://api.pawnsight.com/license/check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: key })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d.valid) {
+        document.getElementById('access-card').style.display = 'none';
+        document.getElementById('download-area').style.display = 'block';
+        document.getElementById('shop-welcome').textContent = d.shop || '';
+      } else {
+        err.textContent = 'Invalid license key. Contact michael@pawnsight.com for help.';
+        err.style.display = 'block';
+      }
+    })
+    .catch(function() {
+      err.textContent = 'Could not verify license. Please try again or contact support.';
+      err.style.display = 'block';
+    });
+}
+
+function trackDownload(platform) {
+  // Track downloads via license API
+  var key = document.getElementById('license-key').value.trim();
+  fetch('https://api.pawnsight.com/track-download', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key: key, platform: platform, ts: new Date().toISOString() })
+  }).catch(function() {});
+}
+
+// Allow Enter key to submit
+document.getElementById('license-key').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') verifyKey();
+});
+</script>
+</body>
+</html>

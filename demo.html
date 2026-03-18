@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Demo — PawnSight</title>
+<meta name="description" content="See PawnSight in action. Book a 20-minute demo and find out why pawnbrokers are switching from PawnMaster and Bravo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-900: #001E2D;
+  --navy-800: #002A3D;
+  --navy-700: #003A52;
+  --gold-500: #6CB6D3;
+  --gold-400: #6CB6D3;
+  --gold-300: #8FC9DE;
+  --white: #ffffff;
+  --gray-50: #f8f9fb;
+  --gray-100: #eef1f5;
+  --gray-200: #dde2ea;
+  --gray-300: #c4cbd8;
+  --gray-400: #9aa5b8;
+  --gray-500: #6b7a90;
+  --gray-600: #4a5568;
+  --gray-700: #2d3748;
+  --green-500: #38a169;
+  --radius: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  font-family: 'Montserrat', -apple-system, sans-serif; color: var(--gray-700);
+  background: var(--navy-900); min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 40px 24px;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(108,182,211,.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(108,182,211,.04) 0%, transparent 50%);
+}
+h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+
+.demo-wrapper {
+  display: grid; grid-template-columns: 1fr 1fr; max-width: 960px; width: 100%;
+  background: var(--white); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 16px 80px rgba(0,0,0,.3);
+}
+.demo-info {
+  background: linear-gradient(160deg, var(--navy-900), var(--navy-800));
+  padding: 56px 48px; display: flex; flex-direction: column; justify-content: center;
+  color: var(--white);
+}
+.demo-info-logo {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 40px;
+  font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--white);
+  text-decoration: none;
+}
+.demo-info-logo-icon {
+  width: 36px; height: 36px; background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: var(--navy-900);
+}
+.demo-info h1 { font-size: 2rem; font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+.demo-info h1 span { color: var(--gold-400); }
+.demo-info > p { color: rgba(255,255,255,.6); line-height: 1.7; margin-bottom: 36px; }
+.demo-benefits { list-style: none; }
+.demo-benefits li {
+  display: flex; align-items: start; gap: 12px; padding: 12px 0;
+  font-size: .95rem; color: rgba(255,255,255,.7);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.demo-benefits li:last-child { border-bottom: none; }
+.demo-benefits li span:first-child { color: var(--gold-400); flex-shrink: 0; }
+
+.demo-form-section { padding: 56px 48px; }
+.demo-form-section h2 { font-size: 1.5rem; font-weight: 700; color: var(--navy-900); margin-bottom: 8px; }
+.demo-form-section > p { color: var(--gray-500); font-size: .95rem; margin-bottom: 32px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: .85rem; font-weight: 600; color: var(--gray-700);
+  margin-bottom: 6px;
+}
+.form-group input, .form-group select {
+  width: 100%; padding: 12px 16px; border: 1.5px solid var(--gray-200);
+  border-radius: 10px; font-family: inherit; font-size: .95rem; color: var(--gray-700);
+  background: var(--white); transition: border-color .2s, box-shadow .2s;
+  appearance: none; -webkit-appearance: none;
+}
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%239aa5b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px;
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none; border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(108,182,211,.15);
+}
+.form-group input::placeholder { color: var(--gray-300); }
+.btn-submit {
+  width: 100%; padding: 16px; border: none; border-radius: 10px;
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+  color: var(--navy-900); font-family: inherit; font-size: 1.05rem;
+  font-weight: 700; cursor: pointer; transition: all .25s; margin-top: 8px;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(108,182,211,.4); }
+.form-note { text-align: center; margin-top: 16px; font-size: .8rem; color: var(--gray-400); }
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; color: var(--gray-400); font-size: .85rem; font-weight: 500;
+  margin-top: 24px; transition: color .2s;
+}
+.back-link:hover { color: var(--gold-500); }
+
+/* Success state */
+.form-success {
+  display: none; text-align: center; padding: 40px 0;
+}
+.form-success.show { display: block; }
+.form-success .check-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: rgba(56,161,105,.1); color: var(--green-500);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; margin: 0 auto 20px;
+}
+.form-success h2 { color: var(--navy-900); margin-bottom: 8px; }
+.form-success p { color: var(--gray-500); }
+
+@media (max-width: 768px) {
+  .demo-wrapper { grid-template-columns: 1fr; }
+  .demo-info { padding: 40px 32px; }
+  .demo-form-section { padding: 40px 32px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="demo-wrapper">
+  <div class="demo-info">
+    <a href="index.html" class="demo-info-logo">
+      <img src="brand/logo-dark-bg.svg" alt="PawnSight" style="height:32px;">
+    </a>
+    <h1>See <span style="color:var(--gold-400);">PawnSight</span> in Action</h1>
+    <p>PawnSight is live and running in shops today. Book a 20-minute demo and see why pawnbrokers are switching from PawnMaster and Bravo.</p>
+    <ul class="demo-benefits">
+      <li><span>✓</span> Live demo — see the full software, no slides</li>
+      <li><span>✓</span> Free data migration from PawnMaster or Bravo</li>
+      <li><span>✓</span> Founding member pricing — locked in forever</li>
+      <li><span>✓</span> Direct line to the founder</li>
+      <li><span>✓</span> No commitment, no credit card</li>
+    </ul>
+  </div>
+
+  <div class="demo-form-section">
+    <div id="formContent">
+      <h2>Book Your Demo</h2>
+      <p>Fill this out and we'll reach out within 24 hours to schedule your demo.</p>
+      <form id="demoForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" name="name" placeholder="John Smith" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="john@yourshop.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="shop">Shop Name *</label>
+            <input type="text" id="shop" name="shop" placeholder="Your Pawn Shop" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="software">Current Software</label>
+            <select id="software" name="software">
+              <option value="">Select...</option>
+              <option value="pawnmaster">PawnMaster</option>
+              <option value="bravo">Bravo Pawn Systems</option>
+              <option value="pawnmate">PawnMate</option>
+              <option value="other">Other</option>
+              <option value="none">No software / manual</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="stores">Number of Stores</label>
+            <select id="stores" name="stores">
+              <option value="">Select...</option>
+              <option value="1">1 store</option>
+              <option value="2-3">2-3 stores</option>
+              <option value="4-10">4-10 stores</option>
+              <option value="10+">10+ stores</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Software Plan</label>
+          <select id="plan" name="plan">
+            <option value="">Which plan interests you?</option>
+            <option value="starter">Starter — $79/mo (founder rate)</option>
+            <option value="pro">Professional — $149/mo (founder rate, includes AI)</option>
+            <option value="enterprise">Enterprise — $249/mo (founder rate, full AI suite)</option>
+            <option value="max">Max — $399/mo (founder rate, everything + hardware)</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>AI Agents</label>
+          <select id="ai-bundle" name="ai_bundle">
+            <option value="">AI agents are important to me</option>
+            <option value="yes">Yes — AI is a big reason I'm interested</option>
+            <option value="curious">Curious — tell me more</option>
+            <option value="not-yet">Not a priority right now</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Hardware Package</label>
+          <select id="hardware" name="hardware">
+            <option value="">Want a pre-configured system?</option>
+            <option value="yes">Yes — ship me the hardware ($699 one-time)</option>
+            <option value="own">No — I'll use my own hardware</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="referral">How'd you hear about us?</label>
+          <select id="referral" name="referral">
+            <option value="">Select...</option>
+            <option value="reddit">Reddit</option>
+            <option value="google">Google</option>
+            <option value="referral">Referral from another shop</option>
+            <option value="facebook">Facebook / PHP Group</option>
+            <option value="capa">CAPA / Industry event</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Request a Demo →</button>
+        <p class="form-note">No credit card required. We'll never spam you.</p>
+      </form>
+      <a href="index.html" class="back-link">← Back to <span class="product-name">PawnSight</span></a>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="check-circle">✓</div>
+      <h2>Demo Request Received!</h2>
+      <p>Thanks! We'll reach out within 24 hours to schedule your demo. Keep an eye on your inbox.</p>
+      <a href="index.html" class="back-link" style="margin-top:32px;">← Back to <span class="product-name">PawnSight</span></a>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRODUCT_NAME = 'PawnSight';
+document.querySelectorAll('.product-name').forEach(el => { el.textContent = PRODUCT_NAME; });
+document.title = `Book a Demo — ${PRODUCT_NAME}`;
+// No dynamic title override needed
+
+document.getElementById('demoForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('.btn-submit');
+  btn.textContent = 'Joining...';
+  btn.disabled = true;
+  const data = new FormData(form);
+  fetch('https://formspree.io/f/mykddjzr', {
+    method: 'POST',
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  }).then(r => {
+    if (r.ok) {
+      document.getElementById('formContent').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+    } else {
+      btn.textContent = 'Something went wrong — try again';
+      btn.disabled = false;
+    }
+  }).catch(() => {
+    btn.textContent = 'Something went wrong — try again';
+    btn.disabled = false;
+  });
+});
+</script>
+</body>
+</html>
